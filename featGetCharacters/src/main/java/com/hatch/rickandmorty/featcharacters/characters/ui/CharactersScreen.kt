@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,16 +37,33 @@ import com.hatch.rickandmorty.featcharacters.characters.ui.theme.RickAndMortyThe
 @Composable
 fun CharactersScreen() {
     val viewModel: CharactersViewModel = hiltViewModel<CharactersViewModel>()
-    val characters = viewModel.characters.collectAsState().value
+    val uiState = viewModel.uiState.collectAsState().value
+
     RickAndMortyTheme {
-        CharactersList(characters = characters)
+        Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            when (uiState) {
+                is CharactersUiState.Loading -> {
+                    CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                }
+                is CharactersUiState.Success -> {
+                    CharactersList(characters = uiState.characters)
+                }
+                is CharactersUiState.Error -> {
+                    Text(
+                        text = uiState.message,
+                        modifier = Modifier.align(Alignment.Center),
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+        }
     }
 }
 
 @Composable
 private fun CharactersList(characters: List<Character>) {
     LazyColumn (
-        modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
     ) {
         items(items = characters) { character ->
