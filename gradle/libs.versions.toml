@@ -10,6 +10,7 @@ kotlin = "2.3.0"
 composeBom = "2026.01.00"
 kspVersion = "2.0.0-1.0.23"
 hiltVersion = "2.59"
+apollo = "4.4.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -28,6 +29,7 @@ androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-te
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 hilt-android = { group = "com.google.dagger", name = "hilt-android" ,  version.ref = "hiltVersion"}
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler" ,  version.ref = "hiltVersion"}
+apollo-runtime = { module = "com.apollographql.apollo:apollo-runtime" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
@@ -35,4 +37,5 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlinAndroidKsp = { id = "com.google.devtools.ksp", version.ref = "kspVersion" }
 hiltAndroid = { id = "com.google.dagger.hilt.android", version.ref = "hiltVersion" }
-
+apollo = { id = "com.apollographql.apollo", version.ref = "apollo" }
+android-library = { id = "com.android.library", version.ref = "agp" }
