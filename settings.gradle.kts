@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 rootProject.name = "RickAndMorty"
 include(":app")
 include(":network")
+include(":featGetCharacters")
