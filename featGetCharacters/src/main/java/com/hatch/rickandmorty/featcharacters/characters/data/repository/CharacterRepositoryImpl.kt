@@ -10,7 +10,15 @@ class CharacterRepositoryImpl : CharacterRepository {
     override suspend fun getCharacters(page: Int): List<Character> {
         val response = apolloClient.query(GetCharactersQuery(Optional.present(page))).execute()
         return response.data?.characters?.results?.mapNotNull {
-            it?.let { Character(it.name ?: "", it.image ?: "") }
+            it?.let {
+                Character(
+                    id = it.id ?: "",
+                    name = it.name ?: "",
+                    image = it.image ?: "",
+                    status = it.status ?: "",
+                    species = it.species ?: ""
+                )
+            }
         } ?: emptyList()
     }
 }
