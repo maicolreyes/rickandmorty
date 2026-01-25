@@ -3,7 +3,7 @@ package com.hatch.rickandmorty.featcharacters.characters.di
 import android.content.Context
 import androidx.room.Room
 import com.hatch.rickandmorty.featcharacters.characters.data.local.AppDatabase
-import com.hatch.rickandmorty.featcharacters.characters.data.local.CharacterDao
+import com.hatch.rickandmorty.featcharacters.characters.data.local.dao.CharacterDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

@@ -1,78 +1,78 @@
 type Query {
-  """
-  The rickandmorty API gives you information about the characters, locations and episodes of the show.
-  """
-  characters(page: Int): Characters
-  character(id: ID): Character
+    """
+    The rickandmorty API gives you information about the characters, locations and episodes of the show.
+    """
+    characters(page: Int): Characters
+    character(id: ID): Character
 }
 
 type Characters {
-  info: Info
-  results: [Character]
+    info: Info
+    results: [Character]
 }
 
 type Info {
-  """The length of the response."""
-  count: Int
-  """The amount of pages."""
-  pages: Int
-  """Link to the next page."""
-  next: String
-  """Link to the previous page."""
-  prev: String
+    """The length of the response."""
+    count: Int
+    """The amount of pages."""
+    pages: Int
+    """Link to the next page."""
+    next: String
+    """Link to the previous page."""
+    prev: String
 }
 
 type Character {
-  """The id of the character."""
-  id: ID
-  """The name of the character."""
-  name: String
-  """The status of the character ('Alive', 'Dead' or 'unknown')."""
-  status: String
-  """The species of the character."""
-  species: String
-  """The type or subspecies of the character."""
-  type: String
-  """The gender of the character ('Female', 'Male', 'Genderless' or 'unknown')."""
-  gender: String
-  """The origin location of the character."""
-  origin: Location
-  """The last known location of the character."""
-  location: Location
-  """Link to the character's image. All images are 300x300px and most are medium shots or portraits since they are intended to be used as avatars."""
-  image: String
-  """List of episodes in which this character appeared."""
-  episode: [Episode]
-  """Time at which the character was created in the database."""
-  created: String
+    """The id of the character."""
+    id: ID
+    """The name of the character."""
+    name: String
+    """The status of the character ('Alive', 'Dead' or 'unknown')."""
+    status: String
+    """The species of the character."""
+    species: String
+    """The type or subspecies of the character."""
+    type: String
+    """The gender of the character ('Female', 'Male', 'Genderless' or 'unknown')."""
+    gender: String
+    """The origin location of the character."""
+    origin: Location
+    """The last known location of the character."""
+    location: Location
+    """Link to the character's image. All images are 300x300px and most are medium shots or portraits since they are intended to be used as avatars."""
+    image: String
+    """List of episodes in which this character appeared."""
+    episode: [Episode]
+    """Time at which the character was created in the database."""
+    created: String
 }
 
 type Location {
-  """The id of the location."""
-  id: ID
-  """The name of the location."""
-  name: String
-  """The type of the location."""
-  type: String
-  """The dimension in which the location is located."""
-  dimension: String
-  """List of characters who have been last seen in the location."""
-  residents: [Character]
-  """Time at which the location was created in the database."""
-  created: String
+    """The id of the location."""
+    id: ID
+    """The name of the location."""
+    name: String
+    """The type of the location."""
+    type: String
+    """The dimension in which the location is located."""
+    dimension: String
+    """List of characters who have been last seen in the location."""
+    residents: [Character]
+    """Time at which the location was created in the database."""
+    created: String
 }
 
 type Episode {
-  """The id of the episode."""
-  id: ID
-  """The name of the episode."""
-  name: String
-  """The air date of the episode."""
-  air_date: String
-  """The code of the episode."""
-  episode: String
-  """List of characters who have been seen in the episode."""
-  characters: [Character]
-  """Time at which the episode was created in the database."""
-  created: String
+    """The id of the episode."""
+    id: ID
+    """The name of the episode."""
+    name: String
+    """The air date of the episode."""
+    air_date: String
+    """The code of the episode."""
+    episode: String
+    """List of characters who have been seen in the episode."""
+    characters: [Character]
+    """Time at which the episode was created in the database."""
+    created: String
 }
