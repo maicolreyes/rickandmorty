@@ -8,40 +8,53 @@ import com.hatch.rickandmorty.featcharacters.characters.domain.usecase.GetCharac
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-sealed class CharactersUiState {
-    object Loading : CharactersUiState()
-    data class Success(val characters: List<Character>) : CharactersUiState()
-    data class Error(val message: String) : CharactersUiState()
-}
+data class CharactersUiState(
+    val isLoading: Boolean = false,
+    val characters: List<Character> = emptyList(),
+    val error: String? = null,
+    val endReached: Boolean = false,
+    val page: Int = 1
+)
 
 @HiltViewModel
 class CharactersViewModel @Inject constructor(
     private val getCharactersUseCase: GetCharactersUseCase
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow<CharactersUiState>(CharactersUiState.Loading)
-    val uiState: StateFlow<CharactersUiState> = _uiState
+    private val _uiState = MutableStateFlow(CharactersUiState())
+    val uiState: StateFlow<CharactersUiState> = _uiState.asStateFlow()
 
     init {
-        getCharacters()
+        loadNextPage()
     }
 
-    private fun getCharacters() {
+    fun loadNextPage() {
         viewModelScope.launch {
-            _uiState.value = CharactersUiState.Loading
-            when (val result = getCharactersUseCase(1)) {
+            if (_uiState.value.isLoading || _uiState.value.endReached) {
+                return@launch
+            }
+            _uiState.update { it.copy(isLoading = true, error = null) }
+
+            when (val result = getCharactersUseCase(_uiState.value.page)) {
                 is Result.Success -> {
-                    _uiState.value = CharactersUiState.Success(result.data)
+                    _uiState.update { currentState ->
+                        currentState.copy(
+                            isLoading = false,
+                            characters = currentState.characters + result.data,
+                            page = if (result.data.isNotEmpty()) currentState.page + 1 else currentState.page,
+                            endReached = result.data.isEmpty()
+                        )
+                    }
                 }
                 is Result.Error -> {
-                    _uiState.value = CharactersUiState.Error(result.message)
+                    _uiState.update { it.copy(isLoading = false, error = result.message) }
                 }
-                is Result.Loading -> {
-                    _uiState.value = CharactersUiState.Loading
-                }
+                is Result.Loading -> { /* Handled by isLoading state */ }
             }
         }
     }
