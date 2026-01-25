@@ -41,13 +41,21 @@ class CharacterRepositoryImpl @Inject constructor(
             }
 
             if (response.hasErrors() || remoteCharacters.isNullOrEmpty()) {
-                fetchCharactersFromLocalDb(response.errors)
+                if (page == 1) {
+                    fetchCharactersFromLocalDb(response.errors)
+                } else {
+                    Result.Error(response.errors?.firstOrNull()?.message ?: "Couldn't load more characters.")
+                }
             } else {
                 characterDao.insertCharacters(remoteCharacters)
                 Result.Success(remoteCharacters)
             }
         } catch (e: Exception) {
-            fetchCharactersFromLocalDb(e.message)
+            if (page == 1) {
+                fetchCharactersFromLocalDb(e.message)
+            } else {
+                Result.Error(e.message ?: "A network error occurred.")
+            }
         }
     }
 
