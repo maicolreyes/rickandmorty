@@ -3,7 +3,7 @@ package com.hatch.rickandmorty.featcharacters.characters.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hatch.rickandmorty.featcharacters.characters.domain.model.Character
-import com.hatch.rickandmorty.featcharacters.characters.domain.model.CharacterResult
+import com.hatch.rickandmorty.network.Result
 import com.hatch.rickandmorty.featcharacters.characters.domain.usecase.GetCharactersUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,14 +33,14 @@ class CharactersViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.value = CharactersUiState.Loading
             when (val result = getCharactersUseCase(1)) {
-                is CharacterResult.Success -> {
-                    _uiState.value = CharactersUiState.Success(result.characters)
+                is Result.Success -> {
+                    _uiState.value = CharactersUiState.Success(result.data)
                 }
-                is CharacterResult.Error -> {
+                is Result.Error -> {
                     _uiState.value = CharactersUiState.Error(result.message)
                 }
-                is CharacterResult.Loading -> {
-                    // Already handled by the initial state
+                is Result.Loading -> {
+                    _uiState.value = CharactersUiState.Loading
                 }
             }
         }
