@@ -2,6 +2,7 @@ package com.hatch.rickandmorty.featcharacters.characters.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -28,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil.compose.rememberAsyncImagePainter
@@ -35,7 +37,7 @@ import com.hatch.rickandmorty.featcharacters.characters.domain.model.Character
 import com.hatch.rickandmorty.featcharacters.characters.ui.theme.RickAndMortyTheme
 
 @Composable
-fun CharactersScreen() {
+fun CharactersScreen(onCharacterClick: (String) -> Unit) {
     val viewModel: CharactersViewModel = hiltViewModel<CharactersViewModel>()
     val uiState = viewModel.uiState.collectAsState().value
 
@@ -46,7 +48,7 @@ fun CharactersScreen() {
                     CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
                 }
                 is CharactersUiState.Success -> {
-                    CharactersList(characters = uiState.characters)
+                    CharactersList(characters = uiState.characters, onCharacterClick = onCharacterClick)
                 }
                 is CharactersUiState.Error -> {
                     Text(
@@ -61,23 +63,27 @@ fun CharactersScreen() {
 }
 
 @Composable
-private fun CharactersList(characters: List<Character>) {
+private fun CharactersList(characters: List<Character>, onCharacterClick: (String) -> Unit) {
     LazyColumn (
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
     ) {
         items(items = characters) { character ->
-            CharacterCard(character = character)
+            CharacterCard(character = character, onCharacterClick = onCharacterClick)
         }
     }
 }
 
 @Composable
-private fun CharacterCard(character: Character) {
+private fun CharacterCard(
+    character: Character,
+    onCharacterClick: (String) -> Unit
+) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp),
+            .padding(vertical = 4.dp)
+            .clickable { onCharacterClick(character.id) },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -131,4 +137,30 @@ private fun StatusDot(status: String) {
             .clip(CircleShape)
             .background(color)
     )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun CharactersListPreview() {
+    RickAndMortyTheme {
+        CharactersList(
+            characters = listOf(
+                Character(
+                    id = "1",
+                    name = "Rick Sanchez",
+                    image = "https://rickandmortyapi.com/api/character/avatar/1.jpeg",
+                    status = "Alive",
+                    species = "Human"
+                ),
+                Character(
+                    id = "2",
+                    name = "Morty Smith",
+                    image = "https://rickandmortyapi.com/api/character/avatar/2.jpeg",
+                    status = "Alive",
+                    species = "Human"
+                )
+            ),
+            onCharacterClick = {}
+        )
+    }
 }

@@ -10,19 +10,3 @@ data class CharacterDetail(
     val origin: OriginInfo,
     val episode: List<EpisodeInfo>
 )
-
-data class LocationInfo(
-    val id: String,
-    val name: String,
-    val dimension: String
-)
-
-data class OriginInfo(
-    val id: String,
-    val name: String
-)
-
-data class EpisodeInfo(
-    val id: String,
-    val name: String
-)
