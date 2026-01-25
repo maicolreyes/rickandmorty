@@ -1,5 +1,6 @@
 package com.hatch.rickandmorty.featcharacters.characters.di
 
+import com.hatch.rickandmorty.featcharacters.characters.data.local.CharacterDao
 import com.hatch.rickandmorty.featcharacters.characters.data.repository.CharacterRepositoryImpl
 import com.hatch.rickandmorty.featcharacters.characters.domain.repository.CharacterRepository
 import com.hatch.rickandmorty.featcharacters.characters.domain.usecase.GetCharactersUseCase
@@ -18,7 +19,7 @@ object CharactersModule {
     }
 
     @Provides
-    fun provideCharacterRepository(): CharacterRepository {
-        return CharacterRepositoryImpl()
+    fun provideCharacterRepository(characterDao: CharacterDao): CharacterRepository {
+        return CharacterRepositoryImpl(characterDao)
     }
 }
