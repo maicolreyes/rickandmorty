@@ -3,6 +3,7 @@ type Query {
   The rickandmorty API gives you information about the characters, locations and episodes of the show.
   """
   characters(page: Int): Characters
+  character(id: ID): Character
 }
 
 type Characters {
