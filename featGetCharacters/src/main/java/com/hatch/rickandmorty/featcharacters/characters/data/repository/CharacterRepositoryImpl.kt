@@ -20,9 +20,11 @@ import com.hatch.rickandmorty.network.CharacterQuery
 import com.hatch.rickandmorty.network.GetCharactersQuery
 import com.hatch.rickandmorty.network.apolloClient
 import javax.inject.Inject
+import com.apollographql.apollo.ApolloClient
 
 class CharacterRepositoryImpl @Inject constructor(
-    private val characterDao: CharacterDao
+    private val characterDao: CharacterDao,
+    private val apolloClient: ApolloClient
 ) : CharacterRepository {
     override suspend fun getCharacters(page: Int): Result<List<Character>> {
         return try {
