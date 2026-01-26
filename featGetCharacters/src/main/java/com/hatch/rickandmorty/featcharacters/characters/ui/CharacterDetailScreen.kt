@@ -40,6 +40,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -55,9 +56,9 @@ import com.hatch.rickandmorty.featcharacters.characters.ui.theme.RickAndMortyThe
 @Composable
 fun CharacterDetailScreen(
     characterId: String,
-    viewModel: CharacterDetailViewModel = hiltViewModel<CharacterDetailViewModel>(),
     onBack: () -> Unit
 ) {
+    val viewModel: CharacterDetailViewModel = hiltViewModel<CharacterDetailViewModel>()
     val uiState by viewModel.uiState.collectAsState()
     viewModel.getCharacterDetail(characterId)
 
@@ -113,11 +114,11 @@ fun CharacterDetailScreen(
             Box(modifier = Modifier.padding(paddingValues)) {
                 when (uiState) {
                     is CharacterDetailUiState.Loading -> {
-                        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center))
+                        CircularProgressIndicator(modifier = Modifier.align(Alignment.Center).testTag("loadingIndicator"))
                     }
                     is CharacterDetailUiState.Success -> {
                         val character = (uiState as CharacterDetailUiState.Success).character
-                        CharacterDetailContent(character)
+                        CharacterDetailContent(character, modifier = Modifier.testTag("characterContent"))
                     }
                     is CharacterDetailUiState.Error -> {
                         val message = (uiState as CharacterDetailUiState.Error).message
@@ -130,8 +131,8 @@ fun CharacterDetailScreen(
 }
 
 @Composable
-fun CharacterDetailContent(character: CharacterDetail) {
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
+fun CharacterDetailContent(character: CharacterDetail, modifier: Modifier = Modifier) {
+    LazyColumn(modifier = modifier.fillMaxSize()) {
         item {
             Column(
                 modifier = Modifier
@@ -152,7 +153,8 @@ fun CharacterDetailContent(character: CharacterDetail) {
                     text = character.name,
                     style = MaterialTheme.typography.headlineMedium,
                     color = Color.White,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.testTag("characterName")
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(

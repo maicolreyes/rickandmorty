@@ -23,9 +23,4 @@ object CharactersModule {
     fun provideGetCharacterDetailUseCase(repository: CharacterRepository): GetCharacterDetailUseCase {
         return GetCharacterDetailUseCase(repository)
     }
-
-    @Provides
-    fun provideCharacterRepository(characterDao: CharacterDao): CharacterRepository {
-        return CharacterRepositoryImpl(characterDao)
-    }
 }
