@@ -14,7 +14,7 @@ android {
     defaultConfig {
         minSdk = 23
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "com.hatch.rickandmorty.featcharacters.CustomTestRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
 
@@ -70,6 +70,8 @@ dependencies {
     // Hilt
     api(libs.hilt.android)
     api(libs.hilt.navigation.compose)
+    implementation(libs.androidx.runner)
+    implementation(libs.hilt.android.testing)
     ksp(libs.hilt.compiler)
 
     // Coil
@@ -94,4 +96,5 @@ dependencies {
     androidTestImplementation(libs.mockk.android)
     androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    kspAndroidTest(libs.hilt.compiler)
 }
