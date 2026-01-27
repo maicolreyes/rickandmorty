@@ -30,6 +30,14 @@ The project follows a clean architecture pattern, with the following layers:
 *   **Domain**: This layer contains the business logic of the application. It includes the use cases that orchestrate the data flow between the data and presentation layers.
 *   **Presentation (UI)**: This layer is responsible for displaying the data to the user. It includes the Composable screens and the view models that manage the UI state.
 
+## Modularization
+
+The project is divided into the following modules:
+
+*   **app**: The main application module, which is responsible for launching the application.
+*   **featGetCharacters**: A feature module that contains all the code related to the "get characters" feature. This includes the data, domain, and presentation layers for this feature.
+*   **network**: A library module that provides the Apollo (GraphQL) client to the rest of the application.
+
 ## Important Frameworks
 
 *   **Hilt**: Hilt is used for dependency injection throughout the application. It simplifies the process of providing dependencies to the different layers of the app.
